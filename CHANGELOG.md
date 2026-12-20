@@ -10,6 +10,38 @@ maintainer decides to release: the heading gets a number and a date, and the
 
 ## [Unreleased]
 
+### Added
+
+- **"Zrób porządki" / "tidy up": the vault keeps itself in order every two
+  weeks.** One command, or one scheduled task, digests the inbox (up to 5
+  sources), sorts the obvious inbox notes into their blocks and moves finished
+  notes to `archive/`. A note marked `status: archive` moves at once. A note
+  whose horizon ran out (`now` after 45 days, `quarter` after 120) and that no
+  living note links to is announced in `moc/porzadki.md` (`moc/upkeep.md`) and
+  moves only on the next run; any edit in between keeps it. `people/`,
+  `self/`, `year`, `someday` and `evergreen` never move on age. Nothing is
+  deleted, nothing is overwritten.
+- `scripts/vault_upkeep.py` (stdlib): `begin` saves a restore point, `finish`
+  checks the digest contract before anything is archived, `undo` gives back
+  the vault byte for byte and leaves alone what the human changed since,
+  `plan` shows what would move. A vault that is its own git repo gets a commit
+  before and after each run, pushed if a remote is connected.
+- `build_vault.py --add-upkeep VAULT` ("włącz porządki" / "turn on the
+  upkeep"): brings the scripts and the persona section to a vault built by an
+  older Mimir, by appending only.
+
+### Changed
+
+- The last question of the wizard offers the two-weekly upkeep instead of a
+  weekly review. A scheduled run now writes from the first time: the yes is
+  the consent, and the restore point replaces the plan. "Odśwież pamięć" typed
+  by hand still shows its plan for the first ~20 sources.
+
+### Fixed
+
+- Two lint tests compared a vault built today with a hard-coded date and
+  started failing on their own two weeks after 2.3.1.
+
 ## [2.3.1] - 2026-11-11
 
 ### Changed

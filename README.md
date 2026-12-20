@@ -109,8 +109,26 @@ w `library/zrodla/`. Przez pierwsze ~20 źródeł najpierw pokazuje plan,
 pisze po Twoim „tak".
 
 **„Przegląd tygodnia"** mówi, co się zestarzało, co się gryzie i co warto
-dziś ruszyć. Działa na każdym planie jako komenda; na płatnym planie Claude
-Desktop możesz ustawić, żeby szło samo co tydzień.
+dziś ruszyć. Tylko mówi, niczego nie zmienia.
+
+### Porządki, które robią się same
+
+**„Zrób porządki"** załatwia resztę za jednym razem: wpina inbox w wiedzę,
+a skończone notatki przenosi do `archive/`. Na płatnym planie Claude Desktop
+Mimir ustawi to na **co dwa tygodnie**. Na każdym innym wystarczy komenda.
+
+- **Najpierw zapowiada, potem przenosi.** Notatka, której termin minął
+  i z której nic już nie korzysta, trafia na listę w `moc/porzadki.md`.
+  Do archiwum idzie dopiero przy następnych porządkach. Chcesz ją zachować?
+  Popraw w niej cokolwiek.
+- **Niczego nie kasuje i nie przepisuje.** `people/` i `self/` zostawia
+  w spokoju, chyba że sam(a) oznaczysz notatkę `status: archive`.
+- **„Cofnij porządki"** przywraca stan sprzed ostatniego przebiegu.
+- **Vault na GitHubie?** Każde porządki to osobny zapis w historii, wysłany
+  do Twojego prywatnego repo.
+
+Nie szuka w internecie i nie poprawia faktów w Twoich notatkach. Masz vault
+ze starszego Mimira? Zaktualizuj Mimira i powiedz w nim **„włącz porządki"**.
 
 Uczciwie: efekt kuli śnieżnej (nowe źródło trafia na notatki, które już
 są, sprzeczności wychodzą same) przychodzi po mniej więcej 50–100
@@ -219,8 +237,25 @@ lands untouched in `library/sources/`. For the first ~20 sources it shows
 the plan first and writes after your "yes".
 
 **"Weekly review"** tells you what went stale, what contradicts and what is
-worth moving today. It works on every plan as a command; on a paid Claude
-Desktop plan you can have it run by itself every week.
+worth moving today. It only tells, it changes nothing.
+
+### Upkeep that runs itself
+
+**"Tidy up"** does the rest in one go: it digests the inbox and moves finished
+notes to `archive/`. On a paid Claude Desktop plan Mimir schedules it **every
+two weeks**. On any other plan the command is enough.
+
+- **It announces first and moves later.** A note whose time has run out and
+  that nothing uses any more goes on a list in `moc/upkeep.md`. It moves to the
+  archive only at the next upkeep. Want to keep it? Edit anything in it.
+- **It deletes nothing and rewrites nothing.** `people/` and `self/` are left
+  alone unless you mark a note `status: archive` yourself.
+- **"Undo the upkeep"** brings back the vault from before the last run.
+- **Vault on GitHub?** Every upkeep is its own entry in the history, pushed to
+  your private repo.
+
+It does not search the web or correct facts in your notes. Is your vault from
+an older Mimir? Update Mimir and say **"turn on the upkeep"** in it.
 
 Honestly: the snowball effect (a new source lands on notes that already
 exist, contradictions surface on their own) arrives after roughly 50–100
@@ -241,7 +276,8 @@ asks for passwords — logins happen in your own browser. Your notes repo is
 skills/mimir/
 ├── SKILL.md           # entry point for Claude & skills-compatible agents
 ├── wizard/            # the wizard flow + storage & Obsidian guides
-├── scripts/           # build_vault.py (builds the vault), vault_lint.py (weekly review)
+├── scripts/           # build_vault.py (builds the vault), vault_lint.py (weekly review),
+│                      # vault_upkeep.py (two-weekly upkeep, undo)
 └── templates/         # vault structure spec + assistant layer spec
 AGENTS.md              # entry point for Codex & other agents
 CLAUDE.md              # entry point for Claude Code opened in this folder

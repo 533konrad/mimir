@@ -89,7 +89,12 @@ gh repo create <name> --private --source . --push
 
 Their AI can commit + push whenever they ask ("zapisz zmiany do chmury").
 If they install the Obsidian **obsidian-git** plugin (see `wizard/obsidian.md`),
-it can auto-commit on a timer. Don't set up cron/automation beyond that in v1.
+it can auto-commit on a timer. The two-weekly upkeep ("zrób porządki" / "tidy
+up") also commits and pushes here by itself, one commit before and one after.
+Don't set up cron/automation beyond that in v1.
+
+Add `.mimir/upkeep/` to the `.gitignore` too: local restore points, no use in
+history.
 
 ## Fallbacks
 

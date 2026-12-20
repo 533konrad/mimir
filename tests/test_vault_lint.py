@@ -28,6 +28,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "mimir" / "scripts"
@@ -142,7 +143,9 @@ class _VaultCase(unittest.TestCase):
         path = self.tmp / "profile.json"
         path.write_text(json.dumps(make_profile(self.vault, **overrides), ensure_ascii=False),
                         encoding="utf-8")
-        bv.build(bv.load_profile(path))
+        # the vault is built "on" TODAY, or every age below drifts with the calendar
+        with mock.patch.object(bv, "today", return_value=TODAY.isoformat()):
+            bv.build(bv.load_profile(path))
 
     def lint(self, days=14, today=TODAY):
         return vl.lint(self.vault, today, days)

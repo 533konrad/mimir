@@ -18,6 +18,9 @@ them, and where everything goes.
     log.md           # append-only decision log
   .mimir/
     vault_lint.py    # copy of scripts/vault_lint.py, run by the weekly review
+    vault_upkeep.py  # copy of scripts/vault_upkeep.py, run by the upkeep
+    upkeep.json      # last run and what was announced (written by the script)
+    upkeep/          # the last three restore points, never committed
 ```
 
 Two more files appear later, written by the assistant itself during its
@@ -76,6 +79,9 @@ and subfolders, in their language>
 
 ## Przegląd tygodnia
 <the weekly review, see "Weekly review" below>
+
+## Porządki co dwa tygodnie
+<the upkeep, see "Upkeep" below>
 
 ## Dopełnianie Sixpacka
 inbox/sixpack-do-uzupelnienia.md trzyma pytania, na które <UserName>
@@ -157,11 +163,56 @@ fixture vault.
 3. The brief, three parts, at most three items each: what is stale, what
    contradicts, what is worth moving today.
 
-**Automation is optional.** Scheduled tasks exist only on paid plans
-(Claude Desktop / Cowork), and Mimir works on every plan, so the weekly
-review is a command first. The wizard offers to schedule it once, at the
-end (WIZARD.md, Step 9). A scheduled run never writes notes while the
-plan-first phase lasts: it only prepares the plan and the brief.
+The review only reports. What acts on its own is the upkeep.
+
+## Upkeep ("zrób porządki" / "tidy up")
+
+Every two weeks the vault digests its inbox and archives what is finished,
+with nobody watching. The model and the script split the work:
+
+| Who | What |
+|---|---|
+| the assistant | digests up to 5 sources, names a home for the human's own inbox notes when it is obvious |
+| `.mimir/vault_upkeep.py` | decides whether a run is due, saves a restore point, checks the digest contract, moves notes, writes the report, commits, undoes |
+
+The order is `begin`, digest, `finish`. `undo` puts the last run back.
+
+**Plan-first does not apply here.** Saying "zrób porządki", or yes to the
+schedule, is the consent. What replaces the plan is the guard: `finish`
+refuses to go on when a human note was rewritten, a source edited or the log
+skipped, and any run can be undone. A plain "odśwież pamięć" still shows its
+plan for the first ~20 sources.
+
+**What moves to `archive/`**, keeping its path (`work/x.md` becomes
+`archive/work/x.md`):
+
+- `status: archive` outside the archive: at once, the human already decided.
+- An `active` note whose horizon ran out (`now` after 45 days, `quarter` after
+  120) in `work/`, `public/`, `play/` or `library/`, when no living note links
+  to it. It is announced in `moc/porzadki.md` (`moc/upkeep.md`) and moves on
+  the next run, unless it was edited in between.
+
+Never on age: `people/`, `self/`, `year`, `someday`, `evergreen`, notes without
+dates. Never at all: deleting, overwriting, editing a note's text. The only
+change inside an archived note is `status: archive`. A move that would break
+a link written with a folder path is reported, not made. Maps keep their line:
+the link still opens the archived note.
+
+**Age is the newest of `updated:`, `created:` and the file's own date.** People
+edit notes without touching `updated:`, so on its own it calls living notes
+dead. Every mistake this rule can make keeps a note where it is.
+
+**Git.** When the vault is its own repo, each run leaves a commit before and
+after, and pushes if a remote is already connected. Without git the restore
+points in `.mimir/upkeep/` do the same job.
+
+**Scheduling is optional.** Scheduled tasks exist only on paid plans (Claude
+Desktop / Cowork), and Mimir works on every plan, so the upkeep is a command
+first. The wizard offers to schedule it once, at the end (WIZARD.md, Step 9):
+a weekly task with `begin --scheduled`, which skips every other week.
+
+**What it does not do:** look anything up on the web, refresh facts in the
+human's notes, merge duplicates. If asked, say so plainly.
 
 ## Progressive fill — why it exists
 
@@ -216,7 +267,7 @@ Storage: <local / GitHub / Drive>.
 ## A word on scope
 
 v1 assistant = persona + context + decision log + progressive fill +
-digest + weekly review. No custom rules folders, no skills, no modes — those are power-user features
+digest, weekly review and upkeep. No custom rules folders, no skills, no modes — those are power-user features
 the user can grow into. If they ask "can it do more?", the honest answer:
 yes, this structure is the seed of exactly such a system, and it grows by
 asking the assistant to remember new rules in its own files.

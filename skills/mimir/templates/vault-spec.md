@@ -167,7 +167,8 @@ Write it in the user's language, ~40 lines, warm but tight. Sections:
    two-way rule verbatim.
 6. **Rytm** — capture: everything to `inbox/`, don't sort in the moment;
    weekly: 15 min with the AI to sort inbox + one Sixpack question; anything
-   finished/dead → `archive/`, nothing is ever deleted.
+   finished/dead → `archive/`, nothing is ever deleted. With the assistant,
+   "zrób porządki" / "tidy up" does this every two weeks.
 7. **Zasady** — plain files beat apps; English block names, their-language
    content; no secrets in the vault if it syncs anywhere (passwords live in
    a password manager, not here).

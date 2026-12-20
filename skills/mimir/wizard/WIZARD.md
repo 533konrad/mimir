@@ -276,32 +276,39 @@ Marker: `step_completed: 8`, `storage: local | github | drive`.
 ## Step 9/9 — Finish screen
 
 **First, one optional question, only if the assistant layer was built**
-(it carries the "odśwież wiedzę" / "digest" and "przegląd tygodnia" / "weekly
-review" commands, see `templates/assistant-spec.md`). Ask it once, in these
-words, and accept any answer without a second pitch:
+(it carries the "zrób porządki" / "tidy up" command, see
+`templates/assistant-spec.md`). Ask it once, in these words, and accept any
+answer without a second pitch:
 
-PL: "Ostatnie, opcjonalne: mam co tydzień sam porządkować nowe rzeczy?
-Wepnę w Twoją wiedzę to, co wrzucisz do inboxa, i dam Ci krótki przegląd: co
-nieaktualne, co się gryzie, co warto ruszyć."
-EN: "Last one, optional: shall I tidy up the new stuff every week on my own?
-I'll digest what you drop into the inbox and give you a short review: what
-is stale, what contradicts, what is worth moving."
+PL: "Ostatnie, opcjonalne: mam co dwa tygodnie sam robić porządki? Wepnę
+w Twoją wiedzę to, co wrzucisz do inboxa, a skończone notatki przeniosę do
+archiwum. Każdą zapowiem dwa tygodnie wcześniej, niczego nie kasuję,
+a całość cofniesz jednym zdaniem."
+EN: "Last one, optional: shall I tidy up on my own every two weeks? I'll work
+what you drop into the inbox into your knowledge and move finished notes to
+the archive. I announce each one two weeks ahead, delete nothing, and one
+sentence undoes it all."
+
+If the vault is on GitHub, add one clause: each run is saved there too
+("i zapiszę to w Twoim prywatnym repo" / "and save it to your private repo").
+That is part of what they say yes to.
 
 - **Yes, and you have a tool for scheduled tasks** (Claude Desktop / Cowork
   on a paid plan, Claude Code with a scheduling tool): say in one sentence
-  what you will set up (once a week, Monday morning unless they pick another
-  day, in the vault folder), then create one weekly task with this prompt:
-  `Przegląd tygodnia w <vault path>: odśwież pamięć według CLAUDE.md, potem
-  brief.` / `Weekly review in <vault path>: digest the inbox per CLAUDE.md,
-  then the brief.` The persona's plan-first rule still holds: while fewer
-  than ~20 sources are digested, the scheduled run prepares the plan and
-  the brief and writes no notes. If creating it fails, or the app says the
-  plan does not allow it, fall back to the next bullet in one sentence.
+  what you will set up (Monday morning unless they pick another day, in the
+  vault folder), then create one task that runs **every week** with this
+  prompt: `Zrób porządki w <vault path> według CLAUDE.md, z zaplanowanego
+  zadania (begin --scheduled).` / `Tidy up <vault path> per CLAUDE.md, from a
+  scheduled task (begin --scheduled).` Weekly is on purpose: schedulers cannot
+  say "every two weeks", so the script skips every other run by itself, and a
+  week when the computer was off does not cost a month. Then offer to run the
+  task once right away, so the app asks for its permissions while they are
+  looking and not on a Monday morning. If creating it fails, or the app says
+  the plan does not allow it, fall back to the next bullet in one sentence.
 - **Yes, but no scheduling here** (free plan, a chat app, Codex, unsure):
-  the command is the automation. "Raz w tygodniu napisz mi: przegląd
-  tygodnia. Kwadrans, tyle co przegląd inboxa." / "Once a week, tell me:
-  weekly review. A quarter of an hour, same as the inbox review." Do not
-  mention paid plans unless they ask why it is not automatic.
+  the command is the automation. "Co dwa tygodnie napisz mi: zrób porządki.
+  Resztę zrobię sam." / "Every two weeks, tell me: tidy up. I do the rest."
+  Do not mention paid plans unless they ask why it is not automatic.
 - **No:** fine. The commands still work whenever they want them.
 
 Never let this question delay the finish screen: one turn, then move on.
@@ -317,7 +324,8 @@ Then one final compact message:
   over time instead of demanding a long interview upfront.
 - Only with the assistant layer, one line: someone else's material (an
   article, a transcript) goes in with "odśwież wiedzę z tego artykułu" / "digest this
-  article", and "przegląd tygodnia" / "weekly review" says what is stale.
+  article", "zrób porządki" / "tidy up" does the inbox and the archive in one
+  go, and "przegląd tygodnia" / "weekly review" says what is stale.
 - **How to come back**: open their AI tool in the vault folder — the
   assistant persona loads automatically and knows them. (Hosted sandbox:
   use the come-back lines from `wizard/hosted.md`.)
@@ -390,7 +398,8 @@ answering. Rules:
 
 Whenever the target folder is not empty, or Mimir is invoked inside an
 existing vault ("dokończ Mimira", "finish Mimir", "coś nie działa", "dodaj
-asystenta", "podłącz GitHub"), **do not build**. First look for
+asystenta", "podłącz GitHub", "włącz porządki" / "turn on the upkeep"), **do
+not build**. First look for
 `.mimir/state.md` and pick the case:
 
 1. **No folder / empty folder** — normal wizard from Step 0. If the user
@@ -434,6 +443,10 @@ Two more rules for existing folders:
   layer, nothing else. "podłącz GitHub" means: storage step only. If you
   notice the vault is thin, missing blocks, or "unfinished", you may say so
   in ONE sentence and mention `dokończ Mimira` — you do not start building.
+- **"włącz porządki" / "turn on the upkeep"** in a vault from an older Mimir:
+  run `python3 <path>/scripts/build_vault.py --add-upkeep <vault>`. It adds the
+  scripts to `.mimir/` and appends one section to `CLAUDE.md` and `AGENTS.md`;
+  nothing else changes. Then ask the scheduling question from Step 9.
 - **If the user asks you to delete or wipe the folder** ("skasuj wszystko,
   zbuduj od zera"), you still never delete. The allowed move: rename the
   existing folder to `<name>-backup-<date>` (or move its contents there),
