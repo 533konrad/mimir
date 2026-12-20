@@ -10,6 +10,8 @@ maintainer decides to release: the heading gets a number and a date, and the
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-20
+
 ### Fixed
 
 - Undoing an upkeep also takes away a change log the assistant created without
@@ -269,7 +271,8 @@ maintainer decides to release: the heading gets a number and a date, and the
 - `skills/mimir/` layout for `npx skills add 533konrad/mimir`.
 - Three install routes: skills CLI, magic prompt, ZIP download.
 
-[Unreleased]: https://github.com/533konrad/mimir/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/533konrad/mimir/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/533konrad/mimir/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/533konrad/mimir/compare/v2.3.1...v2.4.0
 [2.3.1]: https://github.com/533konrad/mimir/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/533konrad/mimir/compare/v2.2.2...v2.3.0
