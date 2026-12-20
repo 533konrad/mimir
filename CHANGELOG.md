@@ -10,6 +10,8 @@ maintainer decides to release: the heading gets a number and a date, and the
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-20
+
 ### Added
 
 - **"Zrób porządki" / "tidy up": the vault keeps itself in order every two
@@ -260,7 +262,8 @@ maintainer decides to release: the heading gets a number and a date, and the
 - `skills/mimir/` layout for `npx skills add 533konrad/mimir`.
 - Three install routes: skills CLI, magic prompt, ZIP download.
 
-[Unreleased]: https://github.com/533konrad/mimir/compare/v2.3.1...HEAD
+[Unreleased]: https://github.com/533konrad/mimir/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/533konrad/mimir/compare/v2.3.1...v2.4.0
 [2.3.1]: https://github.com/533konrad/mimir/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/533konrad/mimir/compare/v2.2.2...v2.3.0
 [2.2.2]: https://github.com/533konrad/mimir/compare/v2.2.1...v2.2.2
