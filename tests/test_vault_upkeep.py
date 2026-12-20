@@ -283,6 +283,22 @@ class UndoTest(_UpkeepCase):
         self.assertEqual(self.run_cmd("undo")[0], 0)
         self.assertEqual(self.files(), before)
 
+    def test_a_change_log_the_assistant_forgot_to_sign_is_undone_too(self):
+        before = self.full_run()
+        log = self.vault / "moc/dziennik-zmian.md"
+        log.write_text(log.read_text(encoding="utf-8").replace("author: assistant\n", ""), encoding="utf-8")
+        self.assertEqual(self.run_cmd("finish")[0], 0)
+        self.run_cmd("undo")
+        self.assertEqual(self.files(), before)
+
+    def test_undoing_an_unfinished_run_keeps_the_notice(self):
+        self.put("work/oferta-wiosna.md", note("Oferta wiosna", "x", **OLD))
+        self.upkeep()
+        self.run_cmd("begin", today=TODAY + 14 * DAY)
+        self.run_cmd("undo", today=TODAY + 14 * DAY)
+        self.upkeep(today=TODAY + 14 * DAY)
+        self.assertTrue(self.exists("archive/work/oferta-wiosna.md"))
+
     def test_undo_keeps_what_the_human_did_afterwards(self):
         self.full_run()
         self.run_cmd("finish")

@@ -10,6 +10,13 @@ maintainer decides to release: the heading gets a number and a date, and the
 
 ## [Unreleased]
 
+### Fixed
+
+- Undoing an upkeep also takes away a change log the assistant created without
+  signing it; it used to stay behind.
+- Undoing an upkeep that never finished keeps the two weeks' notice given by the
+  previous one, instead of announcing the same notes again.
+
 ## [2.4.0] - 2026-12-20
 
 ### Added

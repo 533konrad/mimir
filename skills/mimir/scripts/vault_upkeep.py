@@ -545,17 +545,21 @@ def undo(root: Path, today: _dt.date, lang: str):
                 put_back(rel)  # vanished during a run that never finished
                 restored += 1
         # notes the run wrote; anything else that is new was put there by the human
-        gone = set(moved.values())
+        gone, ours = set(moved.values()), (t["log"], t["page"])
         for rel in fresh:
-            if rel in gone or rel not in v.notes or vl.fm_value(v.fm(rel), "author") != "assistant":
+            if rel in gone or rel not in v.notes:
+                continue
+            if rel not in ours and vl.fm_value(v.fm(rel), "author") != "assistant":
                 continue
             if edited_since(rel):
                 left.append(rel)
             else:
                 set_aside(rel)
 
-    for key in ("pending", "last", "announced"):
-        state.pop(key, None)
+    state.pop("pending", None)
+    if after:  # a run that never finished announced nothing and moved nothing
+        state.pop("last", None)
+        state.pop("announced", None)
     save_state(root, state)
     said = [t["undone"].format(n=restored)]
     if left:
